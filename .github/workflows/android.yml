@@ -18,7 +18,8 @@ jobs:
 
       - name: Extraer proyecto Android
         run: unzip -o "CAZAMONEDAS-proyecto-listo-para-GitHub.zip" -d .
-
+      - name: Preparar compilación de prueba
+        run: sed -i 's/BuildConfig.DEBUG/true/g' app/src/main/java/com/cazamonedas/game/MainActivity.java
       - name: Configurar Java
         uses: actions/setup-java@v4
         with:
